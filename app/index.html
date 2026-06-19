@@ -11,7 +11,7 @@
   <div class="app">
     <header class="app-header">
       <div class="brand"><span>🛡️</span><span>폰사부</span></div>
-      <div class="tagline">우리 가족 사기 지킴이 — 의심되면 폰사부에게 먼저 물어보세요</div>
+      <div class="tagline">스마트폰 사기는 막고, 사용법은 알려주는 — 우리집 폰 선생님</div>
     </header>
 
     <!-- 1) 문자 사기 판별 -->
@@ -74,7 +74,50 @@
       </div>
     </section>
 
-    <!-- 3) 가족 알림 연결 -->
+    <!-- 3) 폰 사용법 도우미 -->
+    <section id="screen-guide" class="screen">
+      <!-- 목록 보기 -->
+      <div id="guide-list-view">
+        <h2>📖 폰 사용법</h2>
+        <p class="lead">궁금한 것을 누르면, 큰 글씨로 하나씩 알려드려요.</p>
+
+        <div class="card" id="family-guide-card" style="display:none;">
+          <h3>👨‍👩‍👧 가족이 적어준 사용법</h3>
+          <div id="family-guides"></div>
+        </div>
+
+        <div id="guide-categories"></div>
+
+        <div class="card">
+          <h3>✍️ 자녀분께</h3>
+          <p class="muted">부모님 휴대폰에 맞는 사용법을 직접 적어두면, 부모님이 두고두고 보실 수 있어요. (이 기기에만 저장됩니다)</p>
+          <button class="btn btn-secondary" id="btn-add-guide">＋ 사용법 직접 적어두기</button>
+        </div>
+      </div>
+
+      <!-- 상세 보기 -->
+      <div id="guide-detail-view" style="display:none;">
+        <button class="btn btn-secondary" id="btn-guide-back" style="margin-bottom:14px;">← 목록으로</button>
+        <div class="card">
+          <h2 id="guide-detail-title" style="margin-top:0;"></h2>
+          <ol class="steps" id="guide-detail-steps"></ol>
+        </div>
+        <p class="card muted">📱 휴대폰 종류에 따라 화면이 조금 다를 수 있어요. 잘 안 되면 "가족연결"에서 보호자에게 물어보세요.</p>
+      </div>
+
+      <!-- 사용법 추가 입력 -->
+      <div id="guide-add-view" style="display:none;">
+        <button class="btn btn-secondary" id="btn-add-back" style="margin-bottom:14px;">← 취소</button>
+        <div class="card">
+          <h2 style="margin-top:0;">✍️ 사용법 적어두기</h2>
+          <input type="text" id="new-guide-title" placeholder="제목 (예: 영희한테 영상통화 거는 법)" />
+          <textarea id="new-guide-steps" placeholder="한 줄에 한 단계씩 적어주세요.&#10;예)&#10;카카오톡을 열어요&#10;영희 이름을 눌러요&#10;전화 모양을 눌러요"></textarea>
+          <button class="btn btn-primary" id="btn-save-guide" style="margin-top:12px;">💾 저장하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) 가족 알림 연결 -->
     <section id="screen-family" class="screen">
       <h2>👨‍👩‍👧 가족 지킴이 연결</h2>
       <p class="lead">보호자(자녀)를 등록해두면, 위험할 때 한 번에 도움을 청할 수 있어요.</p>
@@ -94,7 +137,7 @@
       <p class="card muted">🔐 보호자 정보는 이 휴대폰 안(브라우저)에만 저장됩니다. 서버로 보내지 않습니다.</p>
     </section>
 
-    <!-- 4) 교육 / 체크리스트 -->
+    <!-- 5) 교육 / 체크리스트 -->
     <section id="screen-learn" class="screen">
       <h2>📚 사기 안 당하는 5가지 약속</h2>
       <p class="lead">눌러서 하나씩 확인해보세요. 다 외우면 사기범이 못 이깁니다.</p>
@@ -111,12 +154,14 @@
     <nav class="tabbar">
       <button data-tab="check" class="active"><span class="ti">📩</span>문자검사</button>
       <button data-tab="call"><span class="ti">📞</span>전화사기</button>
+      <button data-tab="guide"><span class="ti">📖</span>사용법</button>
       <button data-tab="family"><span class="ti">👨‍👩‍👧</span>가족연결</button>
       <button data-tab="learn"><span class="ti">📚</span>배우기</button>
     </nav>
   </div>
 
   <script src="detector.js"></script>
+  <script src="guides.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

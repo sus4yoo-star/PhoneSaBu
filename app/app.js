@@ -17,6 +17,7 @@
     document.querySelectorAll('.tabbar button').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-tab') === name);
     });
+    if (name === 'guide') showGuideView('list');
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('.tabbar button').forEach(function (b) {
@@ -136,6 +137,109 @@
     }
   });
 
+  /* ---------- 3) 폰 사용법 도우미 ---------- */
+  var GUIDE_KEY = 'phonesabu.guides';
+
+  function loadFamilyGuides() {
+    try { return JSON.parse(localStorage.getItem(GUIDE_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+  function saveFamilyGuides(list) {
+    localStorage.setItem(GUIDE_KEY, JSON.stringify(list));
+  }
+
+  function showGuideView(which) {
+    ['list', 'detail', 'add'].forEach(function (v) {
+      $('#guide-' + v + '-view').style.display = (v === which) ? 'block' : 'none';
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function openGuideDetail(title, steps) {
+    $('#guide-detail-title').textContent = title;
+    var ol = $('#guide-detail-steps');
+    ol.innerHTML = '';
+    steps.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      ol.appendChild(li);
+    });
+    showGuideView('detail');
+  }
+
+  // 내장 사용법 카테고리 + 항목 렌더링
+  function renderGuideCategories() {
+    var box = $('#guide-categories');
+    box.innerHTML = '';
+    (window.PhoneSabuGuides.data || []).forEach(function (cat) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      var html = '<h3>' + cat.icon + ' ' + cat.cat + '</h3>';
+      box.appendChild(card);
+      card.innerHTML = html;
+      cat.items.forEach(function (item) {
+        var b = document.createElement('button');
+        b.className = 'guide-q';
+        b.innerHTML = '<span>' + item.q + '</span><span class="arrow">›</span>';
+        b.addEventListener('click', function () { openGuideDetail(item.q, item.steps); });
+        card.appendChild(b);
+      });
+    });
+  }
+
+  // 가족이 적어준 사용법 렌더링
+  function renderFamilyGuides() {
+    var list = loadFamilyGuides();
+    var wrap = $('#family-guide-card');
+    var box = $('#family-guides');
+    box.innerHTML = '';
+    if (!list.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    list.forEach(function (g, idx) {
+      var row = document.createElement('div');
+      row.className = 'family-guide-row';
+      var b = document.createElement('button');
+      b.className = 'guide-q';
+      b.innerHTML = '<span>💛 ' + g.title + '</span><span class="arrow">›</span>';
+      b.addEventListener('click', function () { openGuideDetail(g.title, g.steps); });
+      var del = document.createElement('button');
+      del.className = 'guide-del';
+      del.textContent = '삭제';
+      del.addEventListener('click', function () {
+        if (confirm('"' + g.title + '" 사용법을 지울까요?')) {
+          var arr = loadFamilyGuides();
+          arr.splice(idx, 1);
+          saveFamilyGuides(arr);
+          renderFamilyGuides();
+        }
+      });
+      row.appendChild(b);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  $('#btn-guide-back').addEventListener('click', function () { showGuideView('list'); });
+  $('#btn-add-guide').addEventListener('click', function () {
+    $('#new-guide-title').value = '';
+    $('#new-guide-steps').value = '';
+    showGuideView('add');
+  });
+  $('#btn-add-back').addEventListener('click', function () { showGuideView('list'); });
+  $('#btn-save-guide').addEventListener('click', function () {
+    var title = $('#new-guide-title').value.trim();
+    var raw = $('#new-guide-steps').value.trim();
+    if (!title) { alert('제목을 적어주세요.'); return; }
+    var steps = raw.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!steps.length) { alert('단계를 한 줄에 하나씩 적어주세요.'); return; }
+    var list = loadFamilyGuides();
+    list.push({ title: title, steps: steps });
+    saveFamilyGuides(list);
+    renderFamilyGuides();
+    showGuideView('list');
+    alert('저장했어요. 부모님이 "사용법" 화면에서 바로 보실 수 있어요.');
+  });
+
   /* ---------- 4) 교육 체크리스트 ---------- */
   var PROMISES = [
     '문자·전화 속 링크는 누르지 않는다.',
@@ -164,4 +268,7 @@
   /* ---------- 초기화 ---------- */
   refreshGuardianUI();
   renderChecklist();
+  renderGuideCategories();
+  renderFamilyGuides();
+  showGuideView('list');
 })();
