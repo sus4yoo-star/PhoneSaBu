@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>폰사부 · 우리 가족 사기 지킴이</title>
+  <meta name="description" content="시니어를 위한 스미싱·보이스피싱·사기 방어 도우미. 문자를 붙여넣으면 사기 위험을 쉽게 알려드립니다." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand"><span>🛡️</span><span>폰사부</span></div>
+      <div class="tagline">우리 가족 사기 지킴이 — 의심되면 폰사부에게 먼저 물어보세요</div>
+    </header>
+
+    <!-- 1) 문자 사기 판별 -->
+    <section id="screen-check" class="screen active">
+      <h2>📩 문자 검사하기</h2>
+      <p class="lead">받은 문자를 아래에 붙여넣고 "검사하기"를 누르세요.</p>
+      <div class="card">
+        <textarea id="msg-input" placeholder="여기에 받은 문자를 붙여넣으세요.&#10;예) [국제발신] 택배 주소가 잘못되었습니다. 확인 http://bit.ly/abcd"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-analyze">🔍 검사하기</button>
+          <button class="btn btn-secondary" id="btn-clear">지우기</button>
+        </div>
+        <p class="privacy-note">🔐 입력한 문자는 이 휴대폰 안에서만 검사하며, 어디에도 저장·전송되지 않습니다.</p>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-banner" id="result-banner">
+          <div class="emoji" id="result-emoji">🛡️</div>
+          <div class="label" id="result-label">검사 결과</div>
+          <div class="gauge" id="result-gauge"></div>
+        </div>
+        <div class="reasons" id="reasons-box"></div>
+        <div class="advice card" id="advice-box"></div>
+        <button class="btn btn-secondary" id="btn-share-family">👨‍👩‍👧 이 결과 가족에게 보여주기</button>
+      </div>
+
+      <p class="card muted">예시로 보고 싶으면
+        <a href="#" id="demo-link">위험 문자 예시 넣기</a>를 눌러보세요.</p>
+    </section>
+
+    <!-- 2) 통화 사기 경고 -->
+    <section id="screen-call" class="screen">
+      <h2>📞 전화 사기 막기</h2>
+      <p class="lead">전화로 이렇게 말하면 100% 사기입니다. 끊으세요.</p>
+      <div class="card">
+        <ul class="info-list">
+          <li><span class="ic">🚓</span><span><b>"검찰·경찰입니다. 당신 계좌가 범죄에 연루됐습니다"</b> → 수사기관은 전화로 돈을 요구하지 않습니다.</span></li>
+          <li><span class="ic">💸</span><span><b>"안전계좌로 돈을 옮기세요"</b> → '안전계좌'라는 것은 세상에 없습니다.</span></li>
+          <li><span class="ic">📱</span><span><b>"앱을 깔고 화면을 공유하세요"</b> → 원격제어 앱 설치는 휴대폰을 통째로 넘기는 일입니다.</span></li>
+          <li><span class="ic">👨‍👩‍👧</span><span><b>"엄마, 나 폰 고장났어. 돈 좀 보내줘"</b> → 자녀 사칭입니다. 반드시 직접 전화해 확인하세요.</span></li>
+          <li><span class="ic">⏰</span><span><b>"지금 당장 안 하면 체포·벌금"</b> → 급하게 만드는 건 사기의 신호입니다.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧭 전화가 오면 이렇게 하세요</h3>
+        <ul class="info-list">
+          <li><span class="ic">1️⃣</span><span>일단 <b>끊습니다.</b> 무례한 게 아닙니다. 안전한 겁니다.</span></li>
+          <li><span class="ic">2️⃣</span><span>가족에게 전화해 <b>"이런 전화 왔다"</b>고 말합니다.</span></li>
+          <li><span class="ic">3️⃣</span><span>궁금하면 <b>공식 대표번호</b>로 내가 직접 겁니다(상대가 준 번호 ❌).</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>☎️ 바로 전화하기</h3>
+        <div class="call-grid">
+          <a href="tel:112"><span class="num">112</span><span class="who">경찰 신고</span></a>
+          <a href="tel:1332"><span class="num">1332</span><span class="who">금융감독원</span></a>
+          <a href="tel:118"><span class="num">118</span><span class="who">스미싱 신고(KISA)</span></a>
+          <a href="tel:1811-0041"><span class="num">1811-0041</span><span class="who">보이스피싱 통합신고</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 가족 알림 연결 -->
+    <section id="screen-family" class="screen">
+      <h2>👨‍👩‍👧 가족 지킴이 연결</h2>
+      <p class="lead">보호자(자녀)를 등록해두면, 위험할 때 한 번에 도움을 청할 수 있어요.</p>
+      <div class="card">
+        <h3>보호자 등록</h3>
+        <input type="text" id="guardian-name" placeholder="이름 (예: 큰딸 영희)" />
+        <input type="tel" id="guardian-phone" placeholder="전화번호 (예: 010-1234-5678)" />
+        <button class="btn btn-primary" id="btn-save-guardian">💾 저장하기</button>
+        <div class="family-status" id="guardian-status"></div>
+      </div>
+      <div class="card" id="guardian-actions" style="display:none;">
+        <h3>위험할 때 바로</h3>
+        <button class="btn btn-danger" id="btn-call-guardian" style="margin-bottom:10px;">📞 보호자에게 전화</button>
+        <button class="btn btn-secondary" id="btn-sms-guardian">✉️ "확인 좀 해줘" 문자 보내기</button>
+        <p class="muted">문자에는 "사부 앱에서 의심 문자를 받았어요. 확인 부탁해요." 라는 내용이 미리 적혀 나갑니다.</p>
+      </div>
+      <p class="card muted">🔐 보호자 정보는 이 휴대폰 안(브라우저)에만 저장됩니다. 서버로 보내지 않습니다.</p>
+    </section>
+
+    <!-- 4) 교육 / 체크리스트 -->
+    <section id="screen-learn" class="screen">
+      <h2>📚 사기 안 당하는 5가지 약속</h2>
+      <p class="lead">눌러서 하나씩 확인해보세요. 다 외우면 사기범이 못 이깁니다.</p>
+      <div id="checklist"></div>
+      <div class="card">
+        <h3>🎯 오늘의 한 문장</h3>
+        <p style="font-size:var(--fs-lg); font-weight:700; color:var(--c-brand-dark);">
+          "급하게 돈·번호를 요구하면, 무조건 멈추고 가족에게 물어본다."
+        </p>
+      </div>
+    </section>
+
+    <!-- 하단 탭바 -->
+    <nav class="tabbar">
+      <button data-tab="check" class="active"><span class="ti">📩</span>문자검사</button>
+      <button data-tab="call"><span class="ti">📞</span>전화사기</button>
+      <button data-tab="family"><span class="ti">👨‍👩‍👧</span>가족연결</button>
+      <button data-tab="learn"><span class="ti">📚</span>배우기</button>
+    </nav>
+  </div>
+
+  <script src="detector.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
